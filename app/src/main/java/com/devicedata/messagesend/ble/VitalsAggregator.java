@@ -26,7 +26,19 @@ class VitalsAggregator {
         switch (type) {
             case 0x01:
                 ecgWave = body.length > 1 ? body[1] & 0xFF : null;
-                return null;
+                // 直接返回单点心电波形，避免仅在低频字段更新时才上报导致方波与延迟
+                return new VitalsReading(System.currentTimeMillis(),
+                        ecgWave,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null);
             case 0x02:
                 ecgHeartRate = body.length > 2 ? body[2] & 0xFF : null;
                 respirationRate = body.length > 3 ? body[3] & 0xFF : null;
@@ -88,7 +100,7 @@ class VitalsAggregator {
     }
 
     private VitalsReading snapshot() {
-    return new VitalsReading(System.currentTimeMillis(),
+        return new VitalsReading(System.currentTimeMillis(),
                 ecgWave,
                 ecgHeartRate,
                 respirationRate,
@@ -98,7 +110,7 @@ class VitalsAggregator {
                 bloodOxygen,
                 pulseRate,
                 temperature,
-        null,
+                null,
                 respWave);
     }
 }

@@ -31,6 +31,7 @@ public class StompWebSocketClient {
         void onDisconnected();
         void onError(String error);
         void onAck(String message);
+        void onSendCountUpdate(long count);
     }
 
     private final String wsUrl;
@@ -228,6 +229,7 @@ public class StompWebSocketClient {
             boolean ok = webSocket.send(frame);
             if (ok) {
                 sendCount++;
+                listener.onSendCountUpdate(sendCount);
                 // 每5秒最多打印一次发送统计
                 long now = System.currentTimeMillis();
                 if (now - lastLogTime > 5000) {

@@ -114,7 +114,7 @@ class LoggingRequestHandler(BaseHTTPRequestHandler):
 
 def parse_args() -> Tuple[str, int]:
 	parser = argparse.ArgumentParser(description="Log incoming HTTP requests from BLE device uploads.")
-	parser.add_argument("--host", default="10.242.98.103", help="IP address to bind (default: 10.242.98.103)")
+	parser.add_argument("--host", default="10.242.20.251", help="IP address to bind (default: 10.242.20.251)")
 	parser.add_argument("--port", type=int, default=8080, help="TCP port to listen on (default: 8080)")
 	args = parser.parse_args()
 	return args.host, args.port

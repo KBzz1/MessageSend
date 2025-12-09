@@ -134,7 +134,7 @@ public class MainActivity extends AppCompatActivity {
                 appendLog(getString(R.string.status_connected, label));
                     // 建立 STOMP over WebSocket：握手地址 ws://host:port/ws
                     String deviceId = device.getAddress();
-                    String baseWs = "ws://10.242.98.103:8080"; // 服务器地址
+                    String baseWs = "ws://10.242.20.251:8080"; // 服务器地址
                     stompClient = new StompWebSocketClient(baseWs, deviceId, new StompWebSocketClient.Listener() {
                         @Override public void onLog(String line) { appendLog(line); }
                         @Override public void onConnected() { appendLog("STOMP 已连接"); }
